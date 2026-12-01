@@ -1,0 +1,53 @@
+import { useState, useRef } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { Github, Linkedin, Mail, Play, X, Menu, Crosshair, Activity, Box, ScanLine, Cpu } from 'lucide-react';
+import './Portfolio.css';
+import HSFimg from './assets/HSFimg.png';
+import HSFvid from './assets/HSFvid.mp4';
+import ECHimg from './assets/ECHimg.png';
+import ECHvid from './assets/ECHvid.mp4';
+import SDMimg from './assets/SDMimg.png';
+import SDMvid from './assets/SDMvid.mp4';
+import profilePic from './assets/Profile.jpeg';
+
+const projects = [
+  { title: 'Echoes: Chapter 1', role: 'Lead Developer', status: 'Released', image: ECHimg, video: ECHvid, link: 'https://lorenzoschadeck.itch.io/echoes-chapter-1', description: 'A psychological horror game exploring immersion and interactive narrative, developed as a scientific initiation project.', tags: ['Unity', 'C#', 'Narrative design'] },
+  { title: 'Horror Story Folks', role: 'Gameplay Programmer', status: 'In development', image: HSFimg, video: HSFvid, link: 'https://uf-team.itch.io/horrorstoryfolks', description: 'An independent horror game developed with UF Team, focused on puzzle-solving and survival mechanics.', tags: ['Unity', 'C#', 'Gameplay mechanics'] },
+  { title: 'Sombra das Memórias', role: 'Programmer', status: 'Released', image: SDMimg, video: SDMvid, link: 'https://uf-team.itch.io/sombra-das-memorias', description: 'A game jam project exploring memory mechanics and a dark atmosphere through rapid prototyping.', tags: ['Unity', 'C#', 'Game jam'] },
+];
+const experiments = [
+  { id: '01', title: 'Active Ragdoll', focus: 'Physics & character controllers', icon: Box, description: 'A physics-driven character sandbox with adjustable joint and force parameters.' },
+  { id: '02', title: 'Perception Engine', focus: 'Real-time rendering', icon: ScanLine, description: 'An environment that responds to perception-driven visual and audiovisual changes.' },
+  { id: '03', title: 'AI Behavior Sandbox', focus: 'AI & systems architecture', icon: Activity, description: 'Interactive agents with observable states, navigation and decision-making.' },
+];
+const nav = [['work', 'Work'], ['runtime', 'RUNTIME.'], ['about', 'About'], ['contact', 'Contact']];
+function Reveal({ children, className = '' }) {
+  const reduced = useReducedMotion();
+  return <motion.div className={className} initial={reduced ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .1 }} transition={{ duration: .5 }}>{children}</motion.div>;
+}
+export default function Portfolio() {
+  const [menu, setMenu] = useState(false);
+  const [debug, setDebug] = useState(false);
+  const [trailer, setTrailer] = useState(null);
+  const dialog = useRef(null);
+  const trigger = useRef(null);
+  function openTrailer(project, event) { trigger.current = event.currentTarget; setTrailer(project); dialog.current.showModal(); }
+  function closeTrailer() { setTrailer(null); trigger.current?.focus(); }
+  function moveLight(event) { const bounds = event.currentTarget.getBoundingClientRect(); event.currentTarget.style.setProperty('--mx', `${event.clientX - bounds.left}px`); event.currentTarget.style.setProperty('--my', `${event.clientY - bounds.top}px`); }
+  return <div className={`portfolio ${debug ? 'debug-view' : ''}`}>
+    <a className="skip" href="#work">Skip to projects</a>
+    <header className="topbar"><a className="wordmark" href="#home">LS<span>.</span></a><button className="mobile-menu" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X /> : <Menu />}</button><nav className={menu ? 'nav-links open' : 'nav-links'} aria-label="Main navigation">{nav.map(([id, label]) => <a key={id} href={`#${id}`} onClick={() => setMenu(false)}>{label}</a>)}</nav><button className="debug-toggle" aria-label="Debug view" aria-pressed={debug} onClick={() => setDebug(!debug)}><Crosshair size={16}/><span>Debug view</span><i/></button></header>
+    <main>
+      <section id="home" className="hero" onPointerMove={moveLight}>
+        <div className="hero-art" aria-hidden="true"><div className="orbit orbit-a"/><div className="orbit orbit-b"/><div className="orbit orbit-c"/><div className="core"><Cpu size={72} strokeWidth={.8}/></div><span className="axis axis-x">X / 01</span><span className="axis axis-y">Y / 02</span><span className="axis axis-z">Z / 03</span></div>
+        <div className="hero-copy"><p className="eyebrow">LORENZO SCHADECK / GAME DEVELOPER</p><h1>Engineering<br/>the <em>playable.</em></h1><p className="hero-description">Gameplay programmer working at the intersection of real-time systems, interactive mechanics and game development.</p><div className="actions"><a className="button primary" href="#work">Explore my work</a><a className="button secondary" href="#runtime">RUNTIME. Lab</a></div><div className="stack">UNITY <b>+</b> C# <b>+</b> GAMEPLAY SYSTEMS</div></div>
+        <div className="hero-footer"><span>PORTFOLIO / GAMEPLAY ENGINEERING</span><span>SCROLL TO EXPLORE</span></div>
+      </section>
+      <section id="work" className="section work"><Reveal className="section-heading"><p className="eyebrow">SELECTED WORK</p><h2>Games in focus<span>.</span></h2><p>Interactive experiences built with Unity and C#.</p></Reveal><div className="projects">{projects.map((project, index) => <Reveal key={project.title} className={`project ${index === 0 ? 'featured' : ''}`}><div className="project-image"><img src={project.image} alt={`${project.title} game artwork`} loading={index === 0 ? 'eager' : 'lazy'}/><span className="project-status">{project.status}</span></div><div className="project-copy"><p className="eyebrow">{project.role}</p><h3>{project.title}</h3><p>{project.description}</p><div className="tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div><div className="actions"><a className="button primary" href={project.link} target="_blank" rel="noreferrer">Game page</a><button className="button secondary" onClick={e => openTrailer(project,e)}><Play size={15}/> Trailer</button></div></div></Reveal>)}</div></section>
+      <section id="runtime" className="section runtime"><Reveal className="runtime-heading"><div><p className="eyebrow">TECHNICAL LAB / IN PREPARATION</p><h2>RUNTIME<span>.</span></h2></div><p>A collection of gameplay systems, technical experiments and real-time simulations. Built to be explored, not just watched.</p></Reveal><p className="lab-note"><Activity size={16}/> Planned experiments · Unity WebGL builds are not available yet.</p><div className="experiments">{experiments.map(({id,title,focus,description,icon:Icon}) => <Reveal key={id} className="experiment"><div className="experiment-visual"><span>EXP / {id}</span><Icon size={74} strokeWidth={.85}/><span>PLANNED</span></div><div className="experiment-body"><p className="eyebrow">{focus}</p><h3>{title}</h3><p>{description}</p><span className="planned">BUILD PENDING</span></div></Reveal>)}</div></section>
+      <section id="about" className="section about"><Reveal className="about-layout"><img src={profilePic} alt="Lorenzo Schadeck" loading="lazy"/><div><p className="eyebrow">ABOUT ME</p><h2>Hi, I'm Lorenzo<span>.</span></h2><p>I'm a game developer focused on gameplay programming, building functional mechanics and contributing to interactive experiences. I enjoy exploring how technical systems shape the way games feel to play.</p><p>My work spans independent games, horror experiences and game jams, with Unity and C# at the core.</p><div className="tags">{['Unity','C#','.NET','Gameplay programming','Game design','Git'].map(skill => <span key={skill}>{skill}</span>)}</div></div></Reveal></section>
+      <section id="contact" className="section contact"><Reveal><p className="eyebrow">LET'S CONNECT</p><h2>Let's build<br/>something<span>.</span></h2><div className="actions"><a className="button primary" href="mailto:lorenzo.schadeck@gmail.com"><Mail size={18}/> Email me</a><a className="button secondary" href="https://www.linkedin.com/in/lorenzoschadeck/" target="_blank" rel="noreferrer"><Linkedin size={18}/> LinkedIn</a><a className="button secondary" href="https://github.com/LorenzoSchadeck" target="_blank" rel="noreferrer"><Github size={18}/> GitHub</a></div></Reveal></section>
+    </main><footer className="footer"><span>© {new Date().getFullYear()} Lorenzo Dick Schadeck</span><a href="#home">Back to top</a></footer>
+    <dialog ref={dialog} onClose={closeTrailer} className="trailer-dialog" aria-labelledby="trailer-title"><div className="dialog-top"><h2 id="trailer-title">{trailer?.title} — Trailer</h2><button aria-label="Close trailer" onClick={() => dialog.current.close()}><X/></button></div>{trailer && <video key={trailer.title} controls autoPlay playsInline src={trailer.video}/>}</dialog>
+  </div>;
+}
