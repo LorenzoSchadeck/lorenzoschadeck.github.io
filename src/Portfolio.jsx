@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Github, Linkedin, Mail, Play, X, Menu, Crosshair, Activity, Box, ScanLine, Cpu, ChevronDown } from 'lucide-react';
+import { Github, Linkedin, Mail, Play, X, Menu, Crosshair, Activity, Box, ScanLine, Cpu, ChevronDown, ArrowLeft, ExternalLink } from 'lucide-react';
 import './Portfolio.css';
 import HSFimg from './assets/HSFimg.png';
 import HSFvid from './assets/HSFvid.mp4';
@@ -11,9 +11,9 @@ import SDMvid from './assets/SDMvid.mp4';
 import profilePic from './assets/Profile.jpeg';
 
 const projects = [
-  { title: 'Echoes: Chapter 1', role: 'Lead Developer', status: 'Released', image: ECHimg, video: ECHvid, link: 'https://lorenzoschadeck.itch.io/echoes-chapter-1', description: 'A psychological horror game exploring immersion and interactive narrative, developed as a scientific initiation project.', context: 'Research project', focus: 'Immersion & interactive narrative', tags: ['Unity', 'C#', 'Narrative design'] },
-  { title: 'Horror Story Folks', role: 'Gameplay Programmer', status: 'In development', image: HSFimg, video: HSFvid, link: 'https://uf-team.itch.io/horrorstoryfolks', description: 'An independent horror game developed with UF Team, focused on puzzle-solving and survival mechanics.', context: 'Independent team project', focus: 'Puzzles & survival mechanics', tags: ['Unity', 'C#', 'Gameplay mechanics'] },
-  { title: 'Sombra das Memórias', role: 'Programmer', status: 'Released', image: SDMimg, video: SDMvid, link: 'https://uf-team.itch.io/sombra-das-memorias', description: 'A game jam project exploring memory mechanics and a dark atmosphere through rapid prototyping.', context: 'Game jam', focus: 'Rapid prototyping & memory mechanics', tags: ['Unity', 'C#', 'Game jam'] },
+  { slug: 'echoes', title: 'Echoes: Chapter 1', role: 'Lead Developer', status: 'Released', image: ECHimg, video: ECHvid, link: 'https://lorenzoschadeck.itch.io/echoes-chapter-1', description: 'A psychological horror game exploring immersion and interactive narrative, developed as a scientific initiation project.', context: 'Research project', focus: 'Immersion & interactive narrative', tags: ['Unity', 'C#', 'Narrative design'], thesis: 'Exploring how interaction can reinforce psychological horror.', aspects: [{ title: 'Immersion', text: 'The project explores how a game can create an engaging psychological horror experience.' }, { title: 'Interactive narrative', text: 'Storytelling is explored through the playable experience rather than through a static narrative alone.' }, { title: 'Research context', text: 'Developed as part of a scientific initiation project, combining game development with investigation into the player experience.' }] },
+  { slug: 'horror-story-folks', title: 'Horror Story Folks', role: 'Gameplay Programmer', status: 'In development', image: HSFimg, video: HSFvid, link: 'https://uf-team.itch.io/horrorstoryfolks', description: 'An independent horror game developed with UF Team, focused on puzzle-solving and survival mechanics.', context: 'Independent team project', focus: 'Puzzles & survival mechanics', tags: ['Unity', 'C#', 'Gameplay mechanics'], thesis: 'Gameplay systems at the heart of an independent horror game.', aspects: [{ title: 'Puzzle-solving', text: 'Resolving puzzles is a core part of the game’s design.' }, { title: 'Survival', text: 'Survival-oriented gameplay contributes to the tension of the horror experience.' }, { title: 'Team development', text: 'An independent project developed with UF Team, with my role focused on gameplay programming.' }] },
+  { slug: 'sombra-das-memorias', title: 'Sombra das Memórias', role: 'Programmer', status: 'Released', image: SDMimg, video: SDMvid, link: 'https://uf-team.itch.io/sombra-das-memorias', description: 'A game jam project exploring memory mechanics and a dark atmosphere through rapid prototyping.', context: 'Game jam', focus: 'Rapid prototyping & memory mechanics', tags: ['Unity', 'C#', 'Game jam'], thesis: 'Rapid prototyping around memory and atmosphere.', aspects: [{ title: 'Memory mechanics', text: 'The game explores memory as a central gameplay concept.' }, { title: 'Atmosphere', text: 'A dark visual and narrative atmosphere shapes the experience.' }, { title: 'Game jam', text: 'The project was developed in a game jam setting, with a focus on rapid prototyping.' }] },
 ];
 const experiments = [
   { id: '01', title: 'Active Ragdoll', focus: 'Physics & character controllers', icon: Box, description: 'A physics-driven character sandbox with adjustable joint and force parameters.', controls: ['Joint stiffness', 'Gravity', 'External impulses'], debug: 'Joint axes, forces and body colliders' },
@@ -47,7 +47,35 @@ function DebugHUD() {
   }, []);
   return <aside className="debug-hud" aria-hidden="true"><span><Crosshair size={14}/> UI INSPECTOR / ACTIVE</span><pre ref={readout}/><small>Live browser layout · not Unity telemetry</small></aside>;
 }
+function CaseStudy({ project }) {
+  const index = projects.indexOf(project);
+  const next = projects[(index + 1) % projects.length];
+  useEffect(() => {
+    const oldTitle = document.title;
+    document.title = `${project.title} — Lorenzo Schadeck`;
+    return () => { document.title = oldTitle; };
+  }, [project.title]);
+  return <div className="portfolio case-study">
+    <a className="skip" href="#case-overview">Skip to project overview</a>
+    <header className="topbar case-nav"><a className="wordmark" href="./#home">LS<span>.</span></a><nav aria-label="Project navigation"><a href="./#work"><ArrowLeft size={16}/> All projects</a><a href="./#runtime">RUNTIME.</a></nav><span className="case-nav-label">CASE STUDY / 0{index + 1}</span></header>
+    <main>
+      <section className="case-hero" aria-labelledby="case-title">
+        <div className="case-hero-image"><img src={project.image} alt={`${project.title} game artwork`} fetchPriority="high"/></div>
+        <div className="case-hero-copy"><p className="eyebrow">SELECTED WORK / 0{index + 1} / {project.status}</p><h1 id="case-title">{project.title}<span>.</span></h1><p>{project.thesis}</p><div className="actions"><a className="button primary" href={project.link} target="_blank" rel="noreferrer">Game page <ExternalLink size={15}/></a><a className="button secondary" href="#case-gameplay"><Play size={16}/> Watch trailer</a></div></div>
+      </section>
+      <div className="case-metadata" aria-label="Project facts"><div><span>MY ROLE</span><strong>{project.role}</strong></div><div><span>PROJECT TYPE</span><strong>{project.context}</strong></div><div><span>STACK</span><strong>Unity / C#</strong></div><div><span>STATUS</span><strong>{project.status}</strong></div></div>
+      <section id="case-overview" className="section case-overview"><p className="eyebrow">PROJECT OVERVIEW</p><h2>About the game<span>.</span></h2><p className="case-lead">{project.description}</p><div className="tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div></section>
+      <section className="section case-systems"><p className="eyebrow">DESIGN & DEVELOPMENT FOCUS</p><h2>{project.focus}<span>.</span></h2><div className="case-aspects">{project.aspects.map((aspect,i) => <article key={aspect.title}><span className="eyebrow">0{i+1} / FOCUS AREA</span><h3>{aspect.title}</h3><p>{aspect.text}</p></article>)}</div></section>
+      <section id="case-gameplay" className="section case-gameplay"><p className="eyebrow">GAMEPLAY FOOTAGE</p><h2>See it in action<span>.</span></h2><video controls playsInline preload="none" poster={project.image} src={project.video} aria-label={`${project.title} gameplay trailer`}/><p className="case-caption">{project.title} — project trailer</p></section>
+      <section className="section case-next"><p className="eyebrow">MORE SELECTED WORK</p><a href={`?project=${next.slug}`}><div><span>Next project</span><h2>{next.title}<span>.</span></h2></div><img src={next.image} alt="" loading="lazy"/></a><div className="actions"><a className="button secondary" href="./#work"><ArrowLeft size={16}/> All projects</a></div></section>
+    </main><footer className="footer"><span>© {new Date().getFullYear()} Lorenzo Dick Schadeck</span><a href="./#contact">Get in touch</a></footer>
+  </div>;
+}
 export default function Portfolio() {
+  const project = projects.find(item => item.slug === new URLSearchParams(window.location.search).get('project'));
+  return project ? <CaseStudy project={project}/> : <Home/>;
+}
+function Home() {
   const [menu, setMenu] = useState(false);
   const [debug, setDebug] = useState(false);
   const [trailer, setTrailer] = useState(null);
@@ -79,7 +107,7 @@ export default function Portfolio() {
           <div className="project-image"><img src={project.image} alt={`${project.title} game artwork`} loading={index === 0 ? 'eager' : 'lazy'}/><span className="project-status">{project.status}</span><span className="project-index">PROJECT / 0{index + 1}</span></div>
           <div className="project-copy"><p className="eyebrow">{project.role}</p><h3>{project.title}</h3><p>{project.description}</p>
             <dl className="project-facts"><div><dt>Context</dt><dd>{project.context}</dd></div><div><dt>Project focus</dt><dd>{project.focus}</dd></div></dl>
-            <div className="tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div><div className="actions"><a className="button primary" href={project.link} target="_blank" rel="noreferrer">Game page</a><button className="button secondary" onClick={e => openTrailer(project,e)}><Play size={15}/> Trailer</button></div>
+            <div className="tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div><div className="actions"><a className="button primary" href={`?project=${project.slug}`}>View project</a><a className="button secondary" href={project.link} target="_blank" rel="noreferrer">Game page</a><button className="button secondary" onClick={e => openTrailer(project,e)}><Play size={15}/> Trailer</button></div>
           </div></Reveal>)}</div>
       </section>
       <section id="runtime" className="section runtime">
