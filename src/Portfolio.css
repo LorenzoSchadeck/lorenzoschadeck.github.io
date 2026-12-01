@@ -10,3 +10,23 @@
 @media(max-width:900px){.hero-art{opacity:.35;right:-12vw;width:65vw}.section{padding:72px 5vw}.project.featured{grid-template-columns:1fr}.featured .project-image{aspect-ratio:16/9;min-height:0}.runtime{padding:48px 4vw}.runtime-heading{grid-template-columns:1fr;gap:16px}.experiments{grid-template-columns:1fr}.experiment{display:grid;grid-template-columns:1fr 1.5fr}.about-layout{gap:30px}.nav-links{gap:20px}}
 @media(max-width:620px){.topbar{height:64px;gap:12px}.mobile-menu{display:block;margin-left:auto;background:transparent;border:0;color:var(--ink)}.nav-links{display:none;position:absolute;top:64px;left:0;right:0;padding:20px;background:#101c2d;border-bottom:1px solid var(--line)}.nav-links.open{display:flex;flex-direction:column;gap:20px}.debug-toggle{padding:10px}.debug-toggle span{display:none}.hero{min-height:calc(100svh - 64px);padding:70px 5vw 110px}.hero h1{font-size:clamp(56px,12vw,90px)}.hero-art{right:-30vw;width:110vw;opacity:.2}.hero-footer{font-size:10px}.projects{grid-template-columns:1fr}.project-copy{padding:22px}.project-image{min-height:0}.runtime{margin:0 3vw;padding:36px 4vw}.experiment{display:flex}.experiment-visual{min-height:150px}.about-layout{grid-template-columns:1fr}.about img{max-width:220px;aspect-ratio:1}.footer{flex-direction:column}.section{padding-top:56px;padding-bottom:56px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}.hero{background:#080e19}}
+
+/* Interface instrumentation and detailed project metadata. */
+.hero-art{transform:translateY(-50%) perspective(900px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition:transform .16s ease-out;transform-style:preserve-3d}
+.project-index{position:absolute;right:16px;bottom:16px;padding:6px 9px;background:#080e19cf;color:#d0e4fa;font:12px monospace;letter-spacing:.08em}
+.project-facts{width:100%;display:grid;grid-template-columns:1fr 1.35fr;gap:16px;border-block:1px solid var(--line);margin:20px 0 0;padding:15px 0}
+.project-facts dt{color:var(--muted);font:12px monospace;text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px}
+.project-facts dd{margin:0;font-size:14px;line-height:1.5;color:var(--ink);font-weight:500}
+.experiment-visual{position:relative;isolation:isolate;overflow:hidden;background-color:#0c1828}
+.experiment-visual:before{content:'';position:absolute;inset:16% 27%;border:1px solid #59baff40;border-radius:50%;box-shadow:0 0 0 18px #59baff0b,0 0 0 37px #59baff08;z-index:-1}
+.experiment-visual>svg{filter:drop-shadow(0 0 14px #59baff80);transition:transform .25s ease}
+.experiment:hover .experiment-visual>svg{transform:scale(1.08) rotate(-5deg)}
+.exp-02:before{border-radius:0;transform:rotate(45deg);inset:23% 36%}.exp-03:before{border-style:dashed;inset:22% 29%}
+.experiment-details{width:100%;margin-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.experiment-details summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;padding:13px 0;color:var(--ink);font-weight:600}
+.experiment-details summary::-webkit-details-marker{display:none}.experiment-details summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.experiment-details[open] summary svg{transform:rotate(180deg)}
+.experiment-details>div{padding:0 0 14px}.experiment-details ul{margin:8px 0 16px;padding-left:19px;line-height:1.8}.experiment-details p:last-child{font-size:14px;margin-top:7px}
+.debug-hud{position:fixed;right:18px;bottom:18px;z-index:11;pointer-events:none;min-width:230px;padding:14px 16px;background:#080e19ef;border:1px solid var(--accent);box-shadow:0 0 30px #59baff18;color:var(--accent);font:12px monospace;letter-spacing:.04em}
+.debug-hud>span{display:flex;gap:8px;align-items:center;font-weight:700}.debug-hud pre{font:inherit;line-height:1.75;white-space:pre-wrap;color:var(--ink);margin:12px 0}.debug-hud small{font-size:11px;color:var(--muted)}
+@media(max-width:620px){.project-facts{grid-template-columns:1fr;gap:12px}.debug-hud{min-width:180px;right:8px;bottom:8px;padding:10px;font-size:10px}.debug-hud small{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.hero-art{transform:translateY(-50%)}.experiment:hover .experiment-visual>svg{transform:none}}
