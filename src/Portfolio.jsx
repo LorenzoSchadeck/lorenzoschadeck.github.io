@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Github, Linkedin, Mail, Play, X, Menu, Crosshair, Activity, Box, ScanLine, Cpu, ChevronDown, ArrowLeft, ExternalLink } from 'lucide-react';
+import { Github, Linkedin, Mail, Play, X, Menu, Crosshair, Activity, Box, ScanLine, Cpu, ChevronDown, ArrowLeft, ExternalLink, KeyRound, Rotate3D, AudioLines, Puzzle } from 'lucide-react';
 import './Portfolio.css';
 import HSFimg from './assets/HSFimg.png';
 import HSFvid from './assets/HSFvid.mp4';
@@ -20,7 +20,13 @@ const experiments = [
   { id: '02', title: 'Perception Engine', focus: 'Real-time rendering', icon: ScanLine, description: 'An environment that responds to perception-driven visual and audiovisual changes.', controls: ['Perception intensity', 'Lighting', 'Distortion'], debug: 'Rendering parameters and effect intensity' },
   { id: '03', title: 'AI Behavior Sandbox', focus: 'AI & systems architecture', icon: Activity, description: 'Interactive agents with observable states, navigation and decision-making.', controls: ['Agent speed', 'Detection range', 'Obstacle placement'], debug: 'Current state, navigation path and target visibility' },
 ];
-const nav = [['work', 'Work'], ['runtime', 'RUNTIME.'], ['about', 'About'], ['contact', 'Contact']];
+const systems = [
+  { title: 'Door System', category: 'Interaction & state management', icon: KeyRound, repo: 'DoorSystem', description: 'A door interaction system with unlocked, locked and jammed states, supported by key inventory and raycast interaction.', flow: ['Raycast', 'Key inventory', 'Door state'], detail: 'Three door states: unlocked / locked / jammed' },
+  { title: 'Item Inspection', category: 'Interaction & modular UI', icon: Rotate3D, repo: 'InspectionSystem_ModularUI', description: 'An interactive inspection system that displays item information, moves an object to the camera for rotation, then restores its original position.', flow: ['Interact', 'Inspect & rotate', 'Restore'], detail: 'Item name and description UI' },
+  { title: 'Master Audio System', category: 'Audio management', icon: AudioLines, repo: 'MasterAudioSystem', description: 'A Unity audio manager that organizes playback by assigning clips to available AudioSource objects created at runtime.', flow: ['Request clip', 'Find source', 'Play audio'], detail: 'Runtime AudioSource allocation' },
+  { title: 'Game Puzzles', category: 'Gameplay logic', icon: Puzzle, repo: 'GamePuzzles', description: 'Two puzzle mechanics: drag-and-release position verification and a rune-based trigger that opens a door when all runes are activated.', flow: ['Drag / activate', 'Validate', 'Resolve'], detail: 'Position checks and rune activation' },
+];
+const nav = [['work', 'Work'], ['systems', 'Systems'], ['runtime', 'RUNTIME.'], ['about', 'About'], ['contact', 'Contact']];
 function Reveal({ children, className = '' }) {
   const reduced = useReducedMotion();
   return <motion.div className={className} initial={reduced ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .1 }} transition={{ duration: .5 }}>{children}</motion.div>;
@@ -30,7 +36,7 @@ function DebugHUD() {
   useEffect(() => {
     let frame = 0;
     let pointer = null;
-    const sections = ['home', 'work', 'runtime', 'about', 'contact'];
+    const sections = ['home', 'work', 'systems', 'runtime', 'about', 'contact'];
     const render = () => {
       frame = 0;
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
@@ -57,7 +63,7 @@ function CaseStudy({ project }) {
   }, [project.title]);
   return <div className="portfolio case-study">
     <a className="skip" href="#case-overview">Skip to project overview</a>
-    <header className="topbar case-nav"><a className="wordmark" href="./#home">LS<span>.</span></a><nav aria-label="Project navigation"><a href="./#work"><ArrowLeft size={16}/> All projects</a><a href="./#runtime">RUNTIME.</a></nav><span className="case-nav-label">CASE STUDY / 0{index + 1}</span></header>
+    <header className="topbar case-nav"><a className="wordmark" href="./#home">LS<span>.</span></a><nav aria-label="Project navigation"><a href="./#work"><ArrowLeft size={16}/> All projects</a><a href="./#systems">Systems</a><a href="./#runtime">RUNTIME.</a></nav><span className="case-nav-label">CASE STUDY / 0{index + 1}</span></header>
     <main>
       <section className="case-hero" aria-labelledby="case-title">
         <div className="case-hero-image"><img src={project.image} alt={`${project.title} game artwork`} fetchPriority="high"/></div>
@@ -109,6 +115,15 @@ function Home() {
             <dl className="project-facts"><div><dt>Context</dt><dd>{project.context}</dd></div><div><dt>Project focus</dt><dd>{project.focus}</dd></div></dl>
             <div className="tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div><div className="actions"><a className="button primary" href={`?project=${project.slug}`}>View project</a><a className="button secondary" href={project.link} target="_blank" rel="noreferrer">Game page</a><button className="button secondary" onClick={e => openTrailer(project,e)}><Play size={15}/> Trailer</button></div>
           </div></Reveal>)}</div>
+      </section>
+      <section id="systems" className="section systems">
+        <Reveal className="systems-heading"><div><p className="eyebrow">CODE / UNITY COMPONENTS</p><h2>Systems in code<span>.</span></h2></div><p>Explore standalone Unity and C# systems, with implementation details and the original repositories.</p></Reveal>
+        <div className="system-grid">{systems.map(({title,category,icon:Icon,repo,description,flow,detail}) => <Reveal key={repo} className="system-card">
+          <div className="system-top"><span className="system-icon"><Icon size={24} strokeWidth={1.5}/></span><span className="system-repo-tag"><Github size={13}/> C# / SOURCE</span></div>
+          <p className="eyebrow">{category}</p><h3>{title}</h3><p className="system-description">{description}</p>
+          <ol className="system-flow" aria-label={`${title} logic flow`}>{flow.map(step => <li key={step}>{step}</li>)}</ol>
+          <div className="system-bottom"><span>{detail}</span><a href={`https://github.com/LorenzoSchadeck/${repo}`} target="_blank" rel="noreferrer" className="system-link">Source code <ExternalLink size={14}/></a></div>
+        </Reveal>)}</div>
       </section>
       <section id="runtime" className="section runtime">
         <Reveal className="runtime-heading"><div><p className="eyebrow">TECHNICAL LAB / IN PREPARATION</p><h2>RUNTIME<span>.</span></h2></div><p>A collection of gameplay systems, technical experiments and real-time simulations. Built to be explored, not just watched.</p></Reveal>
