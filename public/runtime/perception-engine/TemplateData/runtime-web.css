@@ -1,0 +1,105 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  background: #090e17;
+  color: #eaf2fa;
+}
+
+body {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 68% 10%, #162735, #090e17 68%);
+}
+
+#unity-container.unity-desktop {
+  position: relative;
+  inset: auto;
+  transform: none;
+  width: min(1120px, calc(100vw - 32px), calc((100svh - 78px) * 1.6));
+  border: 1px solid #304759;
+  box-shadow: 0 22px 76px #050810;
+}
+
+.unity-desktop #unity-fullscreen-container {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 8 / 5;
+}
+
+.unity-mobile #unity-fullscreen-container {
+  width: 100%;
+  height: 100svh;
+}
+
+#unity-canvas {
+  left: 0;
+  display: block;
+  background: #060a11;
+}
+
+#unity-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 9px 12px 9px 16px;
+  background: #101924;
+  border-top: 1px solid #304759;
+}
+
+#unity-build-title {
+  float: none;
+  margin: 0;
+  color: #a7c9d1;
+  font: 650 11px/1.2 system-ui, sans-serif;
+  letter-spacing: 0.15em;
+}
+
+#unity-fullscreen-button {
+  float: none;
+  width: auto;
+  height: auto;
+  min-height: 30px;
+  padding: 0 11px;
+  border: 1px solid #456574;
+  color: #eaf2fa;
+  background: #152632;
+  font: 600 12px/1.2 system-ui, sans-serif;
+}
+
+#unity-fullscreen-button:is(:hover, :focus-visible) {
+  border-color: #8ae4d8;
+  outline: none;
+}
+
+#unity-logo {
+  position: relative;
+  width: auto;
+  height: auto;
+  background: none;
+}
+
+#unity-logo::before {
+  content: "Loading Perception Engine";
+  color: #dbe7f0;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+#unity-progress-bar-empty {
+  height: 3px;
+  margin: 12px 0 0;
+  background: #304759;
+}
+
+#unity-progress-bar-full {
+  height: 3px;
+  margin: 0;
+  background: #8ae4d8;
+}
+
+#unity-warning {
+  max-width: calc(100% - 40px);
+  color: #111;
+}
