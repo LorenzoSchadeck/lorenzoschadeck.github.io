@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1"><title>AI Behavior Sandbox | RUNTIME.</title>
     
     <link rel="stylesheet" href="TemplateData/style.css"><link rel="stylesheet" href="TemplateData/runtime-web.css">
+    <link rel="stylesheet" href="../player-controls.css">
+    <script src="../player-controls.js" defer></script>
   </head>
   <body>
     <div id="unity-container" class="unity-desktop">
@@ -135,9 +137,7 @@
             loadingContainer.style.display = "none";
           }
         }).then((unityInstance) => {
-                document.querySelector("#unity-fullscreen-button").onclick = () => {
-                  unityInstance.SetFullscreen(1);
-                };
+                window.configureRuntimeFullscreen();
 
               }).catch((message) => {
                 alert(message);
